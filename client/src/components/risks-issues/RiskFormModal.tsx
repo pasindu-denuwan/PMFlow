@@ -96,25 +96,25 @@ export const RiskFormModal: React.FC<RiskFormModalProps> = ({
     >
       <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-4">
         <div>
-          <label className="block text-xs font-semibold text-slate-300 mb-1">
-            Risk Title <span className="text-rose-400">*</span>
+          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            Risk Title <span className="text-rose-500 dark:text-rose-400">*</span>
           </label>
           <input
             type="text"
             {...register('title')}
             placeholder="e.g. 3rd-party API rate limits during peak traffic"
-            className="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+            className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 focus:bg-white"
           />
-          {errors.title && <p className="text-xs text-rose-400 mt-1">{errors.title.message}</p>}
+          {errors.title && <p className="text-xs text-rose-500 dark:text-rose-400 mt-1">{errors.title.message}</p>}
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-slate-300 mb-1">
-            Project <span className="text-rose-400">*</span>
+          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            Project <span className="text-rose-500 dark:text-rose-400">*</span>
           </label>
           <select
             {...register('projectId')}
-            className="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+            className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 focus:bg-white"
           >
             {projects.map((p) => (
               <option key={p.id} value={p.id}>
@@ -125,26 +125,26 @@ export const RiskFormModal: React.FC<RiskFormModalProps> = ({
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-slate-300 mb-1">
+          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
             Mitigation Strategy / Impact Analysis
           </label>
           <textarea
             rows={3}
             {...register('description')}
             placeholder="Contingency plan, fallback architecture, or prevention steps..."
-            className="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none"
+            className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 focus:bg-white resize-none"
           />
         </div>
 
         {/* Probability & Impact */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
               Probability (Likelihood)
             </label>
             <select
               {...register('probability')}
-              className="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 focus:bg-white"
             >
               <option value="LOW">Low</option>
               <option value="MEDIUM">Medium</option>
@@ -153,12 +153,12 @@ export const RiskFormModal: React.FC<RiskFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
               Impact (Severity)
             </label>
             <select
               {...register('impact')}
-              className="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 focus:bg-white"
             >
               <option value="LOW">Low</option>
               <option value="MEDIUM">Medium</option>
@@ -170,10 +170,10 @@ export const RiskFormModal: React.FC<RiskFormModalProps> = ({
         {/* Status & Owner */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Risk Status</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Risk Status</label>
             <select
               {...register('status')}
-              className="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 focus:bg-white"
             >
               <option value="OPEN">Open (Active)</option>
               <option value="MITIGATED">Mitigated</option>
@@ -182,10 +182,10 @@ export const RiskFormModal: React.FC<RiskFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Risk Owner</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Risk Owner</label>
             <select
               {...register('ownerId')}
-              className="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 focus:bg-white"
             >
               <option value="">Unassigned</option>
               {users.map((u) => (
@@ -197,7 +197,7 @@ export const RiskFormModal: React.FC<RiskFormModalProps> = ({
           </div>
         </div>
 
-        <div className="flex justify-end gap-3 pt-4 border-t border-slate-800">
+        <div className="flex justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
           <Button variant="ghost" size="sm" type="button" onClick={onClose} disabled={isLoading}>
             Cancel
           </Button>

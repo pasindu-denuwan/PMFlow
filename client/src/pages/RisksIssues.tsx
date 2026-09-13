@@ -123,16 +123,18 @@ export const RisksIssues: React.FC = () => {
       subtitle="Proactive risk assessment, 3×3 probability-impact scoring, and blocker resolution."
       actions={
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5 glass-panel px-3 py-1.5 rounded-lg text-xs text-slate-300">
-            <Filter className="w-3.5 h-3.5 text-brand-400" />
+          <div className="flex items-center gap-1.5 glass-panel px-3 py-1.5 rounded-lg text-xs text-slate-700 dark:text-slate-300">
+            <Filter className="w-3.5 h-3.5 text-brand-600 dark:text-brand-400" />
             <select
               value={selectedProjectId}
               onChange={(e) => setSelectedProjectId(e.target.value)}
-              className="bg-transparent text-slate-200 focus:outline-none font-medium cursor-pointer"
+              className="bg-transparent text-slate-800 dark:text-slate-200 focus:outline-none font-medium cursor-pointer"
             >
-              <option value="ALL">All Projects ({projects.length})</option>
+              <option value="ALL" className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200">
+                All Projects ({projects.length})
+              </option>
               {projects.map((p) => (
-                <option key={p.id} value={p.id} className="bg-slate-900 text-slate-200">
+                <option key={p.id} value={p.id} className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200">
                   {p.name}
                 </option>
               ))}
@@ -179,13 +181,13 @@ export const RisksIssues: React.FC = () => {
       </div>
 
       {/* Sub Tabs: Risks vs Issues */}
-      <div className="flex items-center gap-2 border-b border-slate-800 pb-2 mb-4">
+      <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2 mb-4">
         <button
           onClick={() => setActiveSubTab('risks')}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all ${
             activeSubTab === 'risks'
-              ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
-              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
+              ? 'bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-500/20 dark:text-rose-300 dark:border-rose-500/40'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/40'
           }`}
         >
           <ShieldAlert className="w-4 h-4" />
@@ -196,8 +198,8 @@ export const RisksIssues: React.FC = () => {
           onClick={() => setActiveSubTab('issues')}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all ${
             activeSubTab === 'issues'
-              ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
+              ? 'bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/40'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/40'
           }`}
         >
           <Bug className="w-4 h-4" />
@@ -221,30 +223,30 @@ export const RisksIssues: React.FC = () => {
                       <span className={`text-xs px-2.5 py-0.5 rounded-full border font-bold ${getRiskLevelBadgeClass(risk.riskLevel)}`}>
                         {risk.riskLevel} Risk Level
                       </span>
-                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">
+                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-transparent">
                         {risk.status}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-2 mb-1">
-                      <h4 className="font-bold text-sm text-slate-100">{risk.title}</h4>
-                      <span className="text-[10px] text-slate-400 bg-slate-900 px-1.5 py-0.5 rounded">
+                      <h4 className="font-bold text-sm text-slate-900 dark:text-slate-100">{risk.title}</h4>
+                      <span className="text-[10px] text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-900 border border-slate-200/60 dark:border-transparent px-1.5 py-0.5 rounded">
                         {risk.project?.name}
                       </span>
                     </div>
 
-                    <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
                       {risk.description || 'No mitigation notes logged.'}
                     </p>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+                  <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                     <div>
                       <span>
-                        Probability: <strong className="text-slate-200">{risk.probability}</strong> •
-                        Impact: <strong className="text-slate-200">{risk.impact}</strong>
+                        Probability: <strong className="text-slate-800 dark:text-slate-200">{risk.probability}</strong> •
+                        Impact: <strong className="text-slate-800 dark:text-slate-200">{risk.impact}</strong>
                       </span>
-                      <p className="text-[10px] text-slate-500 mt-0.5">
+                      <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5">
                         Owner: {risk.owner?.name || 'Unassigned'}
                       </p>
                     </div>
@@ -259,7 +261,7 @@ export const RisksIssues: React.FC = () => {
                               data: { status: e.target.value },
                             })
                           }
-                          className="bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-[11px] text-slate-200 focus:outline-none"
+                          className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded px-1.5 py-1 text-[11px] text-slate-700 dark:text-slate-200 shadow-sm focus:outline-none"
                         >
                           <option value="OPEN">Open</option>
                           <option value="MITIGATED">Mitigated</option>
@@ -271,14 +273,14 @@ export const RisksIssues: React.FC = () => {
                             setRiskToEdit(risk);
                             setIsRiskModalOpen(true);
                           }}
-                          className="p-1 text-slate-400 hover:text-slate-200 rounded"
+                          className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-colors"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
                         </button>
 
                         <button
                           onClick={() => setRiskToDeleteId(risk.id)}
-                          className="p-1 text-slate-400 hover:text-rose-400 rounded"
+                          className="p-1 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-colors"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -302,26 +304,26 @@ export const RisksIssues: React.FC = () => {
               {issues.map((issue) => (
                 <div
                   key={issue.id}
-                  className="glass-panel p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-slate-700/60"
+                  className="glass-panel p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-slate-200/80 dark:border-slate-700/60"
                 >
                   <div>
                     <div className="flex flex-wrap items-center gap-2 mb-1">
                       <span className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded-full border ${getPriorityBadgeClass(issue.priority)}`}>
                         {issue.priority}
                       </span>
-                      <h4 className="font-bold text-sm text-slate-100">{issue.title}</h4>
-                      <span className="text-xs px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">
+                      <h4 className="font-bold text-sm text-slate-900 dark:text-slate-100">{issue.title}</h4>
+                      <span className="text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                         {issue.project?.name}
                       </span>
                     </div>
 
                     {issue.description && (
-                      <p className="text-xs text-slate-400 max-w-2xl mt-1 leading-relaxed">
+                      <p className="text-xs text-slate-600 dark:text-slate-400 max-w-2xl mt-1 leading-relaxed">
                         {issue.description}
                       </p>
                     )}
 
-                    <div className="flex items-center gap-3 mt-2 text-[11px] text-slate-400">
+                    <div className="flex items-center gap-3 mt-2 text-[11px] text-slate-500 dark:text-slate-400">
                       <span>Assignee: {issue.assignee?.name || 'Unassigned'}</span>
                       {issue.dueDate && <span>Resolution Target: {formatDate(issue.dueDate)}</span>}
                     </div>
@@ -336,7 +338,7 @@ export const RisksIssues: React.FC = () => {
                           data: { status: e.target.value },
                         })
                       }
-                      className="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none"
+                      className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-700 dark:text-slate-200 shadow-sm focus:outline-none"
                     >
                       <option value="OPEN">Open</option>
                       <option value="IN_PROGRESS">In Progress</option>
@@ -349,7 +351,7 @@ export const RisksIssues: React.FC = () => {
                         setIssueToEdit(issue);
                         setIsIssueModalOpen(true);
                       }}
-                      className="p-1.5 text-slate-400 hover:text-slate-200 rounded-lg"
+                      className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
                     >
                       <Edit3 className="w-4 h-4" />
                     </button>
@@ -357,7 +359,7 @@ export const RisksIssues: React.FC = () => {
                     {isAdminOrPM && (
                       <button
                         onClick={() => setIssueToDeleteId(issue.id)}
-                        className="p-1.5 text-slate-400 hover:text-rose-400 rounded-lg"
+                        className="p-1.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>

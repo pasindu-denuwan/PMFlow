@@ -229,7 +229,7 @@ export const ProjectDetails: React.FC = () => {
       }
     >
       {/* Project Status Summary Banner */}
-      <div className="glass-panel p-4 rounded-xl flex flex-wrap items-center justify-between gap-4 border border-slate-700/60 mb-6">
+      <div className="glass-panel p-4 rounded-xl flex flex-wrap items-center justify-between gap-4 border border-slate-200/80 dark:border-slate-700/60 mb-6">
         <div className="flex flex-wrap items-center gap-3">
           <Badge className={getStatusBadgeClass(project.status)}>
             {project.status.replace('_', ' ')}
@@ -237,14 +237,14 @@ export const ProjectDetails: React.FC = () => {
           <Badge className={getPriorityBadgeClass(project.priority)}>
             {project.priority} Priority
           </Badge>
-          <div className="flex items-center gap-1.5 text-xs text-slate-300">
-            <UserCheck className="w-3.5 h-3.5 text-brand-400" />
-            <span className="text-slate-400">PM:</span>
-            <span className="font-semibold">{project.manager?.name}</span>
+          <div className="flex items-center gap-1.5 text-xs text-slate-700 dark:text-slate-300">
+            <UserCheck className="w-3.5 h-3.5 text-brand-600 dark:text-brand-400" />
+            <span className="text-slate-500 dark:text-slate-400">PM:</span>
+            <span className="font-semibold text-slate-900 dark:text-slate-100">{project.manager?.name}</span>
           </div>
-          <div className="flex items-center gap-1.5 text-xs text-slate-300">
-            <Calendar className="w-3.5 h-3.5 text-sky-400" />
-            <span className="text-slate-400">Timeline:</span>
+          <div className="flex items-center gap-1.5 text-xs text-slate-700 dark:text-slate-300">
+            <Calendar className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
+            <span className="text-slate-500 dark:text-slate-400">Timeline:</span>
             <span>
               {formatDate(project.startDate)} – {formatDate(project.endDate)}
             </span>
@@ -257,7 +257,7 @@ export const ProjectDetails: React.FC = () => {
       </div>
 
       {/* Tabs Navigation */}
-      <div className="flex items-center gap-1 border-b border-slate-800 pb-px mb-6 overflow-x-auto">
+      <div className="flex items-center gap-1 border-b border-slate-200 dark:border-slate-800 pb-px mb-6 overflow-x-auto">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -268,16 +268,18 @@ export const ProjectDetails: React.FC = () => {
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-lg transition-all border-b-2 whitespace-nowrap ${
                 isActive
-                  ? 'border-brand-500 text-brand-300 bg-brand-500/10'
-                  : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
+                  ? 'border-brand-600 text-brand-700 bg-brand-50/60 dark:border-brand-500 dark:text-brand-300 dark:bg-brand-500/10'
+                  : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-800/40'
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
               <span>{tab.label}</span>
               {tab.count !== undefined && (
                 <span
-                  className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                    isActive ? 'bg-brand-500/30 text-white' : 'bg-slate-800 text-slate-400'
+                  className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+                    isActive
+                      ? 'bg-brand-600 text-white dark:bg-brand-500/30 dark:text-white'
+                      : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-400'
                   }`}
                 >
                   {tab.count}
@@ -293,31 +295,31 @@ export const ProjectDetails: React.FC = () => {
         <div className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <Card className="lg:col-span-2 space-y-4">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-slate-200">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
                 Scope & Objectives
               </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 {project.description || 'No detailed scope description provided.'}
               </p>
 
-              <div className="pt-4 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-                <div className="p-3 rounded-lg bg-slate-900/60 border border-slate-800">
-                  <p className="text-xl font-bold text-sky-400">{project.tasks?.length || 0}</p>
-                  <p className="text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Tasks</p>
+              <div className="pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
+                  <p className="text-xl font-bold text-sky-600 dark:text-sky-400">{project.tasks?.length || 0}</p>
+                  <p className="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider mt-0.5">Tasks</p>
                 </div>
-                <div className="p-3 rounded-lg bg-slate-900/60 border border-slate-800">
-                  <p className="text-xl font-bold text-amber-400">{project.milestones?.length || 0}</p>
-                  <p className="text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
+                  <p className="text-xl font-bold text-amber-600 dark:text-amber-400">{project.milestones?.length || 0}</p>
+                  <p className="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider mt-0.5">
                     Milestones
                   </p>
                 </div>
-                <div className="p-3 rounded-lg bg-slate-900/60 border border-slate-800">
-                  <p className="text-xl font-bold text-rose-400">{project.risks?.length || 0}</p>
-                  <p className="text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Risks</p>
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
+                  <p className="text-xl font-bold text-rose-600 dark:text-rose-400">{project.risks?.length || 0}</p>
+                  <p className="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider mt-0.5">Risks</p>
                 </div>
-                <div className="p-3 rounded-lg bg-slate-900/60 border border-slate-800">
-                  <p className="text-xl font-bold text-emerald-400">{project.members?.length || 0}</p>
-                  <p className="text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
+                  <p className="text-xl font-bold text-emerald-600 dark:text-emerald-400">{project.members?.length || 0}</p>
+                  <p className="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider mt-0.5">
                     Members
                   </p>
                 </div>
@@ -325,10 +327,10 @@ export const ProjectDetails: React.FC = () => {
             </Card>
 
             <Card className="space-y-4">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-slate-200">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
                 Project Leadership
               </h3>
-              <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-800/40 border border-slate-700/50">
+              <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-700/50">
                 <img
                   src={
                     project.manager?.avatarUrl ||
@@ -338,23 +340,23 @@ export const ProjectDetails: React.FC = () => {
                   className="w-10 h-10 rounded-full object-cover ring-2 ring-brand-500/40"
                 />
                 <div>
-                  <p className="font-bold text-sm text-slate-100">{project.manager?.name}</p>
-                  <p className="text-xs text-slate-400">{project.manager?.email}</p>
-                  <span className="text-[10px] font-semibold text-brand-400 uppercase tracking-wider">
+                  <p className="font-bold text-sm text-slate-900 dark:text-slate-100">{project.manager?.name}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{project.manager?.email}</p>
+                  <span className="text-[10px] font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider">
                     Project Manager
                   </span>
                 </div>
               </div>
 
               <div className="pt-2">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
                   Assigned Team ({project.members?.length || 0})
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {project.members?.map((m) => (
                     <div
                       key={m.id}
-                      className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-slate-800/60 border border-slate-700/50 text-xs"
+                      className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/50 text-xs"
                       title={`${m.user.name} (${m.role})`}
                     >
                       <img
@@ -365,7 +367,7 @@ export const ProjectDetails: React.FC = () => {
                         alt={m.user.name}
                         className="w-4 h-4 rounded-full"
                       />
-                      <span className="text-slate-300 text-[11px]">{m.user.name.split(' ')[0]}</span>
+                      <span className="text-slate-700 dark:text-slate-300 text-[11px] font-medium">{m.user.name.split(' ')[0]}</span>
                     </div>
                   ))}
                 </div>
@@ -399,7 +401,7 @@ export const ProjectDetails: React.FC = () => {
       {activeTab === 'team' && (
         <div className="space-y-4">
           <div className="flex justify-between items-center">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-200">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
               Project Contributors & Roles
             </h3>
             {isAdminOrPM && (
@@ -424,14 +426,14 @@ export const ProjectDetails: React.FC = () => {
                       `https://api.dicebear.com/7.x/avataaars/svg?seed=${m.user.name}`
                     }
                     alt={m.user.name}
-                    className="w-10 h-10 rounded-full object-cover ring-1 ring-slate-700"
+                    className="w-10 h-10 rounded-full object-cover ring-1 ring-slate-200 dark:ring-slate-700"
                   />
                   <div>
-                    <p className="font-semibold text-sm text-slate-100">{m.user.name}</p>
-                    <p className="text-xs text-slate-400">{m.user.email}</p>
+                    <p className="font-semibold text-sm text-slate-900 dark:text-slate-100">{m.user.name}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">{m.user.email}</p>
                   </div>
                 </div>
-                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-brand-300 border border-slate-700">
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-brand-700 border border-slate-200 dark:bg-slate-800 dark:text-brand-300 dark:border-slate-700">
                   {m.role}
                 </span>
               </Card>
@@ -444,7 +446,7 @@ export const ProjectDetails: React.FC = () => {
       {activeTab === 'milestones' && (
         <div className="space-y-4">
           <div className="flex justify-between items-center">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-200">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
               Project Milestones & Deliverables
             </h3>
             {isAdminOrPM && (
@@ -464,18 +466,18 @@ export const ProjectDetails: React.FC = () => {
               project.milestones.map((m) => (
                 <div
                   key={m.id}
-                  className="glass-panel p-4 rounded-xl flex items-center justify-between gap-4 border border-slate-700/60"
+                  className="glass-panel p-4 rounded-xl flex items-center justify-between gap-4 border border-slate-200 dark:border-slate-700/60"
                 >
                   <div className="flex items-start gap-3">
-                    <div className="p-2 rounded-lg bg-amber-500/10 text-amber-400 mt-0.5">
+                    <div className="p-2 rounded-lg bg-amber-50 text-amber-600 border border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 mt-0.5">
                       <Flag className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-sm text-slate-100">{m.title}</h4>
+                      <h4 className="font-semibold text-sm text-slate-900 dark:text-slate-100">{m.title}</h4>
                       {m.description && (
-                        <p className="text-xs text-slate-400 mt-0.5">{m.description}</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{m.description}</p>
                       )}
-                      <p className="text-[11px] text-slate-400 mt-1 flex items-center gap-1">
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1">
                         <Calendar className="w-3 h-3" /> Target: {formatDate(m.dueDate)}
                       </p>
                     </div>
@@ -491,7 +493,7 @@ export const ProjectDetails: React.FC = () => {
                         onChange={(e) =>
                           updateMilestoneMutation.mutate({ id: m.id, data: { status: e.target.value } })
                         }
-                        className="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-200 focus:outline-none"
+                        className="bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-900 dark:text-slate-200 focus:outline-none cursor-pointer"
                       >
                         <option value="PENDING">Pending</option>
                         <option value="IN_PROGRESS">In Progress</option>
@@ -503,7 +505,7 @@ export const ProjectDetails: React.FC = () => {
                 </div>
               ))
             ) : (
-              <p className="text-xs text-slate-400 text-center py-10">No milestones registered yet.</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 text-center py-10">No milestones registered yet.</p>
             )}
           </div>
         </div>
@@ -513,7 +515,7 @@ export const ProjectDetails: React.FC = () => {
       {activeTab === 'risks' && (
         <div className="space-y-4">
           <div className="flex justify-between items-center">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-200">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
               Risk Register
             </h3>
             {isAdminOrPM && (
@@ -537,21 +539,21 @@ export const ProjectDetails: React.FC = () => {
                       <span className={`text-xs px-2 py-0.5 rounded-full border ${getRiskLevelBadgeClass(r.riskLevel)}`}>
                         {r.riskLevel} Risk Level
                       </span>
-                      <span className="text-[11px] font-semibold text-slate-400 uppercase">
+                      <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase">
                         {r.status}
                       </span>
                     </div>
-                    <h4 className="font-bold text-sm text-slate-100">{r.title}</h4>
-                    <p className="text-xs text-slate-300 mt-1 leading-relaxed">
+                    <h4 className="font-bold text-sm text-slate-900 dark:text-slate-100">{r.title}</h4>
+                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
                       {r.description || 'No mitigation notes.'}
                     </p>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                  <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                     <div>
                       <span>
-                        Prob: <strong className="text-slate-200">{r.probability}</strong> • Imp:{' '}
-                        <strong className="text-slate-200">{r.impact}</strong>
+                        Prob: <strong className="text-slate-800 dark:text-slate-200">{r.probability}</strong> • Imp:{' '}
+                        <strong className="text-slate-800 dark:text-slate-200">{r.impact}</strong>
                       </span>
                       <p className="text-[10px] text-slate-500 mt-0.5">
                         Owner: {r.owner?.name || 'Unassigned'}
@@ -564,7 +566,7 @@ export const ProjectDetails: React.FC = () => {
                         onChange={(e) =>
                           updateRiskMutation.mutate({ id: r.id, data: { status: e.target.value } })
                         }
-                        className="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-200 focus:outline-none"
+                        className="bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-900 dark:text-slate-200 focus:outline-none cursor-pointer"
                       >
                         <option value="OPEN">Open</option>
                         <option value="MITIGATED">Mitigated</option>
@@ -575,7 +577,7 @@ export const ProjectDetails: React.FC = () => {
                 </Card>
               ))
             ) : (
-              <p className="text-xs text-slate-400 text-center py-10 col-span-2">
+              <p className="text-xs text-slate-500 dark:text-slate-400 text-center py-10 col-span-2">
                 No risks registered for this project.
               </p>
             )}
@@ -587,7 +589,7 @@ export const ProjectDetails: React.FC = () => {
       {activeTab === 'issues' && (
         <div className="space-y-4">
           <div className="flex justify-between items-center">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-200">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
               Issue & Blocker Tracker
             </h3>
             <Button
@@ -605,19 +607,19 @@ export const ProjectDetails: React.FC = () => {
               project.issues.map((i) => (
                 <div
                   key={i.id}
-                  className="glass-panel p-4 rounded-xl flex items-center justify-between gap-4 border border-slate-700/60"
+                  className="glass-panel p-4 rounded-xl flex items-center justify-between gap-4 border border-slate-200 dark:border-slate-700/60"
                 >
                   <div>
                     <div className="flex items-center gap-2 mb-1">
                       <span className={`text-[10px] px-2 py-0.5 rounded-full border font-bold ${getPriorityBadgeClass(i.priority)}`}>
                         {i.priority}
                       </span>
-                      <h4 className="font-semibold text-sm text-slate-100">{i.title}</h4>
+                      <h4 className="font-semibold text-sm text-slate-900 dark:text-slate-100">{i.title}</h4>
                     </div>
                     {i.description && (
-                      <p className="text-xs text-slate-400 mt-1">{i.description}</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{i.description}</p>
                     )}
-                    <p className="text-[11px] text-slate-400 mt-1">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
                       Assigned: {i.assignee?.name || 'Unassigned'} • Due: {formatDate(i.dueDate)}
                     </p>
                   </div>
@@ -627,7 +629,7 @@ export const ProjectDetails: React.FC = () => {
                     onChange={(e) =>
                       updateIssueMutation.mutate({ id: i.id, data: { status: e.target.value } })
                     }
-                    className="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-200 focus:outline-none"
+                    className="bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-900 dark:text-slate-200 focus:outline-none cursor-pointer"
                   >
                     <option value="OPEN">Open</option>
                     <option value="IN_PROGRESS">In Progress</option>
@@ -637,7 +639,7 @@ export const ProjectDetails: React.FC = () => {
                 </div>
               ))
             ) : (
-              <p className="text-xs text-slate-400 text-center py-10">No open issues reported.</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 text-center py-10">No open issues reported.</p>
             )}
           </div>
         </div>
@@ -650,7 +652,7 @@ export const ProjectDetails: React.FC = () => {
             activities.map((act) => (
               <div
                 key={act.id}
-                className="glass-panel p-3.5 rounded-xl flex items-start gap-3 text-xs border border-slate-800"
+                className="glass-panel p-3.5 rounded-xl flex items-start gap-3 text-xs border border-slate-200 dark:border-slate-800"
               >
                 <img
                   src={
@@ -658,11 +660,11 @@ export const ProjectDetails: React.FC = () => {
                     `https://api.dicebear.com/7.x/avataaars/svg?seed=${act.user?.name}`
                   }
                   alt={act.user?.name}
-                  className="w-7 h-7 rounded-full object-cover ring-1 ring-slate-700 shrink-0"
+                  className="w-7 h-7 rounded-full object-cover ring-1 ring-slate-200 dark:ring-slate-700 shrink-0"
                 />
                 <div className="flex-1">
-                  <p className="text-slate-200">
-                    <strong className="text-slate-100">{act.user?.name}</strong> {act.action}
+                  <p className="text-slate-700 dark:text-slate-200">
+                    <strong className="text-slate-900 dark:text-slate-100">{act.user?.name}</strong> {act.action}
                   </p>
                   <p className="text-[10px] text-slate-500 mt-1">
                     {formatRelativeTime(act.createdAt)}
@@ -671,7 +673,7 @@ export const ProjectDetails: React.FC = () => {
               </div>
             ))
           ) : (
-            <p className="text-xs text-slate-400 text-center py-10">No activity logged.</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 text-center py-10">No activity logged.</p>
           )}
         </div>
       )}

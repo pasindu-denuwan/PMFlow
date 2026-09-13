@@ -99,26 +99,26 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
       <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-4">
         {/* Title */}
         <div>
-          <label className="block text-xs font-semibold text-slate-300 mb-1">
-            Task Title <span className="text-rose-400">*</span>
+          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            Task Title <span className="text-rose-500 dark:text-rose-400">*</span>
           </label>
           <input
             type="text"
             {...register('title')}
             placeholder="e.g. Build GraphQL schema for product catalog"
-            className="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+            className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 focus:bg-white"
           />
-          {errors.title && <p className="text-xs text-rose-400 mt-1">{errors.title.message}</p>}
+          {errors.title && <p className="text-xs text-rose-500 dark:text-rose-400 mt-1">{errors.title.message}</p>}
         </div>
 
         {/* Project Selection */}
         <div>
-          <label className="block text-xs font-semibold text-slate-300 mb-1">
-            Project <span className="text-rose-400">*</span>
+          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            Project <span className="text-rose-500 dark:text-rose-400">*</span>
           </label>
           <select
             {...register('projectId')}
-            className="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+            className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 focus:bg-white"
           >
             {projects.map((p) => (
               <option key={p.id} value={p.id}>
@@ -127,30 +127,30 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
             ))}
           </select>
           {errors.projectId && (
-            <p className="text-xs text-rose-400 mt-1">{errors.projectId.message}</p>
+            <p className="text-xs text-rose-500 dark:text-rose-400 mt-1">{errors.projectId.message}</p>
           )}
         </div>
 
         {/* Description */}
         <div>
-          <label className="block text-xs font-semibold text-slate-300 mb-1">
+          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
             Description / Acceptance Criteria
           </label>
           <textarea
             rows={3}
             {...register('description')}
             placeholder="Detailed requirements, technical steps, acceptance criteria..."
-            className="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none"
+            className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 focus:bg-white resize-none"
           />
         </div>
 
         {/* Status & Priority */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Status</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Status</label>
             <select
               {...register('status')}
-              className="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 focus:bg-white"
             >
               <option value="TODO">To Do</option>
               <option value="IN_PROGRESS">In Progress</option>
@@ -160,10 +160,10 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Priority</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Priority</label>
             <select
               {...register('priority')}
-              className="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 focus:bg-white"
             >
               <option value="LOW">Low</option>
               <option value="MEDIUM">Medium</option>
@@ -176,10 +176,10 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
         {/* Assignee & Due Date */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Assignee</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Assignee</label>
             <select
               {...register('assigneeId')}
-              className="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 focus:bg-white"
             >
               <option value="">Unassigned</option>
               {users.map((u) => (
@@ -191,17 +191,17 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Due Date</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Due Date</label>
             <input
               type="date"
               {...register('dueDate')}
-              className="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 focus:bg-white"
             />
           </div>
         </div>
 
         {/* Actions */}
-        <div className="flex justify-end gap-3 pt-4 border-t border-slate-800">
+        <div className="flex justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
           <Button variant="ghost" size="sm" type="button" onClick={onClose} disabled={isLoading}>
             Cancel
           </Button>

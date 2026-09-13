@@ -10,7 +10,7 @@ export const Skeleton: React.FC<SkeletonProps> = ({ className, variant = 'rectan
   return (
     <div
       className={clsx(
-        'animate-pulse bg-slate-800/80',
+        'animate-pulse bg-slate-200 dark:bg-slate-800/80',
         variant === 'circular' && 'rounded-full',
         variant === 'text' && 'h-4 rounded',
         variant === 'rectangular' && 'rounded-xl',

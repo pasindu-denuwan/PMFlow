@@ -95,16 +95,18 @@ export const Tasks: React.FC = () => {
       actions={
         <div className="flex items-center gap-3">
           {/* Project Filter */}
-          <div className="flex items-center gap-1.5 glass-panel px-3 py-1.5 rounded-lg text-xs text-slate-300">
-            <Filter className="w-3.5 h-3.5 text-brand-400" />
+          <div className="flex items-center gap-1.5 glass-panel px-3 py-1.5 rounded-lg text-xs text-slate-700 dark:text-slate-300">
+            <Filter className="w-3.5 h-3.5 text-brand-600 dark:text-brand-400" />
             <select
               value={selectedProjectId}
               onChange={(e) => setSelectedProjectId(e.target.value)}
-              className="bg-transparent text-slate-200 focus:outline-none font-medium cursor-pointer"
+              className="bg-transparent text-slate-800 dark:text-slate-200 focus:outline-none font-medium cursor-pointer"
             >
-              <option value="ALL">All Projects ({projects.length})</option>
+              <option value="ALL" className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200">
+                All Projects ({projects.length})
+              </option>
               {projects.map((p) => (
-                <option key={p.id} value={p.id} className="bg-slate-900 text-slate-200">
+                <option key={p.id} value={p.id} className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200">
                   {p.name}
                 </option>
               ))}

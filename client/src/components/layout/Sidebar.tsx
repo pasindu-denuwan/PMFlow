@@ -58,23 +58,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Sidebar Container */}
       <aside
         className={clsx(
-          'fixed top-0 left-0 z-40 h-screen bg-slate-900/95 lg:bg-slate-900 border-r border-slate-800 transition-all duration-300 flex flex-col',
+          'fixed top-0 left-0 z-40 h-screen bg-white lg:bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transition-all duration-300 flex flex-col',
           isCollapsed ? 'w-20' : 'w-64',
           isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         )}
       >
         {/* Brand Header */}
-        <div className="h-16 flex items-center justify-between px-4 border-b border-slate-800">
+        <div className="h-16 flex items-center justify-between px-4 border-b border-slate-200 dark:border-slate-800">
           <NavLink to="/dashboard" className="flex items-center gap-3 overflow-hidden">
-            <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-400 flex items-center justify-center text-white shadow-glow shrink-0">
+            <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white shadow-glow shrink-0">
               <Sparkles className="w-5 h-5" />
             </div>
             {!isCollapsed && (
               <div className="leading-tight">
-                <span className="text-lg font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-brand-300 bg-clip-text text-transparent">
+                <span className="text-lg font-extrabold tracking-tight bg-gradient-to-r from-slate-900 via-brand-800 to-indigo-600 dark:from-white dark:via-slate-100 dark:to-brand-300 bg-clip-text text-transparent">
                   PMFlow
                 </span>
-                <span className="block text-[10px] font-medium text-brand-400 uppercase tracking-wider">
+                <span className="block text-[10px] font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider">
                   PM Dashboard
                 </span>
               </div>
@@ -84,7 +84,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
           {/* Desktop collapse toggle */}
           <button
             onClick={() => setIsCollapsed(!isCollapsed)}
-            className="hidden lg:flex p-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition-colors"
+            className="hidden lg:flex p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:text-slate-200 dark:hover:bg-slate-800 transition-colors"
+            title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
             {isCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
           </button>
@@ -103,8 +104,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   clsx(
                     'flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all group',
                     isActive
-                      ? 'bg-brand-600 text-white shadow-sm shadow-brand-500/20'
-                      : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/60'
+                      ? 'bg-brand-600 text-white shadow-sm shadow-brand-500/25 font-semibold'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800/60'
                   )
                 }
                 title={isCollapsed ? item.name : undefined}
@@ -122,7 +123,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         {/* User Role Pill at bottom */}
         {!isCollapsed && user && (
-          <div className="p-4 m-3 rounded-xl bg-slate-800/60 border border-slate-700/40">
+          <div className="p-3.5 m-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/40 shadow-sm">
             <div className="flex items-center gap-2.5">
               <img
                 src={user.avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user.name}`}
@@ -130,8 +131,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 className="w-8 h-8 rounded-full ring-2 ring-brand-500/30 object-cover"
               />
               <div className="overflow-hidden">
-                <p className="text-xs font-semibold text-slate-200 truncate">{user.name}</p>
-                <p className="text-[10px] text-brand-400 uppercase tracking-wider font-bold">
+                <p className="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate">{user.name}</p>
+                <p className="text-[10px] text-brand-600 dark:text-brand-400 uppercase tracking-wider font-bold">
                   {user.role.replace('_', ' ')}
                 </p>
               </div>

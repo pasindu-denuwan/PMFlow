@@ -56,16 +56,16 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
     >
       <div className="space-y-6">
         {/* Top Control Bar: Status, Priority, Edit/Delete */}
-        <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-slate-800/40 border border-slate-700/50">
+        <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-700/50">
           <div className="flex items-center gap-3">
             <div>
-              <label className="block text-[10px] uppercase font-bold text-slate-400 mb-0.5">
+              <label className="block text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400 mb-0.5">
                 Status
               </label>
               <select
                 value={task.status}
                 onChange={(e) => onStatusChange(task.id, e.target.value as TaskStatus)}
-                className="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-900 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
               >
                 <option value="TODO">To Do</option>
                 <option value="IN_PROGRESS">In Progress</option>
@@ -75,7 +75,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-[10px] uppercase font-bold text-slate-400 mb-0.5">
+              <label className="block text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400 mb-0.5">
                 Priority
               </label>
               <span
@@ -122,9 +122,9 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
 
         {/* Metadata Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-          <div className="p-3 rounded-lg bg-slate-800/20 border border-slate-700/30 space-y-1">
-            <span className="text-slate-400 flex items-center gap-1.5 font-medium">
-              <UserCheck className="w-3.5 h-3.5 text-brand-400" /> Assignee
+          <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/20 border border-slate-200/80 dark:border-slate-700/30 space-y-1">
+            <span className="text-slate-500 dark:text-slate-400 flex items-center gap-1.5 font-medium">
+              <UserCheck className="w-3.5 h-3.5 text-brand-600 dark:text-brand-400" /> Assignee
             </span>
             <div className="flex items-center gap-2 pt-1">
               {task.assignee ? (
@@ -138,8 +138,8 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                     className="w-6 h-6 rounded-full object-cover"
                   />
                   <div>
-                    <p className="font-semibold text-slate-200">{task.assignee.name}</p>
-                    <p className="text-[10px] text-slate-400">{task.assignee.email}</p>
+                    <p className="font-semibold text-slate-900 dark:text-slate-200">{task.assignee.name}</p>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400">{task.assignee.email}</p>
                   </div>
                 </>
               ) : (
@@ -148,11 +148,11 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
             </div>
           </div>
 
-          <div className="p-3 rounded-lg bg-slate-800/20 border border-slate-700/30 space-y-1">
-            <span className="text-slate-400 flex items-center gap-1.5 font-medium">
-              <Calendar className="w-3.5 h-3.5 text-sky-400" /> Target Due Date
+          <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/20 border border-slate-200/80 dark:border-slate-700/30 space-y-1">
+            <span className="text-slate-500 dark:text-slate-400 flex items-center gap-1.5 font-medium">
+              <Calendar className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" /> Target Due Date
             </span>
-            <p className="font-semibold text-slate-200 pt-1 text-sm">
+            <p className="font-semibold text-slate-900 dark:text-slate-200 pt-1 text-sm">
               {task.dueDate ? formatDate(task.dueDate) : 'No deadline set'}
             </p>
           </div>
@@ -160,19 +160,19 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
 
         {/* Description */}
         <div>
-          <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+          <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
             Scope & Requirements
           </h4>
-          <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 text-xs sm:text-sm text-slate-300 leading-relaxed whitespace-pre-wrap">
+          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-800 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">
             {task.description || 'No detailed description provided.'}
           </div>
         </div>
 
         {/* Comment Thread */}
-        <div className="border-t border-slate-800 pt-4">
+        <div className="border-t border-slate-100 dark:border-slate-800 pt-4">
           <div className="flex items-center gap-2 mb-3">
-            <MessageSquare className="w-4 h-4 text-brand-400" />
-            <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider">
+            <MessageSquare className="w-4 h-4 text-brand-600 dark:text-brand-400" />
+            <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
               Discussion & Audit Feed ({task.comments?.length || 0})
             </h4>
           </div>
@@ -183,7 +183,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
               task.comments.map((c) => (
                 <div
                   key={c.id}
-                  className="p-3 rounded-xl bg-slate-800/40 border border-slate-700/40 text-xs"
+                  className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-700/40 text-xs"
                 >
                   <div className="flex items-center justify-between gap-2 mb-1.5">
                     <div className="flex items-center gap-2">
@@ -195,13 +195,13 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                         alt={c.author?.name}
                         className="w-5 h-5 rounded-full object-cover"
                       />
-                      <span className="font-bold text-slate-200">{c.author?.name}</span>
+                      <span className="font-bold text-slate-900 dark:text-slate-200">{c.author?.name}</span>
                     </div>
-                    <span className="text-[10px] text-slate-400">
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400">
                       {formatRelativeTime(c.createdAt)}
                     </span>
                   </div>
-                  <p className="text-slate-300 pl-7 leading-relaxed">{c.content}</p>
+                  <p className="text-slate-700 dark:text-slate-300 pl-7 leading-relaxed">{c.content}</p>
                 </div>
               ))
             ) : (
@@ -218,7 +218,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
               value={newComment}
               onChange={(e) => setNewComment(e.target.value)}
               placeholder="Add an update or comment..."
-              className="flex-1 bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="flex-1 bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 focus:bg-white"
             />
             <Button
               type="submit"

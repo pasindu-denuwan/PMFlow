@@ -16,6 +16,7 @@ import { projectsApi } from '../api/projects';
 import { tasksApi } from '../api/tasks';
 import { usersApi } from '../api/users';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import {
   FolderKanban,
   CheckCircle2,
@@ -40,7 +41,14 @@ import {
 export const Dashboard: React.FC = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { theme } = useTheme();
   const queryClient = useQueryClient();
+
+  const isDark = theme === 'dark';
+  const tooltipBg = isDark ? '#0f172a' : '#ffffff';
+  const tooltipBorder = isDark ? '#334155' : '#e2e8f0';
+  const tooltipText = isDark ? '#f8fafc' : '#0f172a';
+  const gridStroke = isDark ? '#1e293b' : '#f1f5f9';
 
   const [isProjectModalOpen, setIsProjectModalOpen] = useState(false);
   const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
@@ -180,12 +188,12 @@ export const Dashboard: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
         {/* Task Status Donut Chart */}
         <Card className="flex flex-col">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
             <div>
-              <h3 className="text-sm font-bold text-slate-100 uppercase tracking-wider">
+              <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wider">
                 Work Item Distribution
               </h3>
-              <p className="text-[11px] text-slate-400">{metrics.totalTasks} total tasks mapped</p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">{metrics.totalTasks} total tasks mapped</p>
             </div>
           </div>
 
@@ -207,29 +215,32 @@ export const Dashboard: React.FC = () => {
                 </Pie>
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0f172a',
-                    border: '1px solid #334155',
+                    backgroundColor: tooltipBg,
+                    border: `1px solid ${tooltipBorder}`,
                     borderRadius: '8px',
                     fontSize: '12px',
+                    color: tooltipText,
+                    boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
                   }}
+                  itemStyle={{ color: tooltipText }}
                 />
               </PieChart>
             </ResponsiveContainer>
 
             {/* Inner centered text */}
             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-              <span className="text-2xl font-black text-slate-100">{metrics.totalTasks}</span>
-              <span className="text-[10px] text-slate-400 uppercase tracking-wider">Tasks</span>
+              <span className="text-2xl font-black text-slate-900 dark:text-slate-100">{metrics.totalTasks}</span>
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">Tasks</span>
             </div>
           </div>
 
           {/* Legend */}
-          <div className="grid grid-cols-2 gap-2 pt-3 border-t border-slate-800 text-xs">
+          <div className="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
             {taskStatusDistribution.map((item) => (
               <div key={item.name} className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.color }} />
-                <span className="text-slate-400 text-[11px]">{item.name}:</span>
-                <span className="font-bold text-slate-200 text-[11px]">{item.value}</span>
+                <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: item.color }} />
+                <span className="text-slate-500 dark:text-slate-400 text-[11px] truncate">{item.name}:</span>
+                <span className="font-bold text-slate-800 dark:text-slate-200 text-[11px]">{item.value}</span>
               </div>
             ))}
           </div>
@@ -237,18 +248,18 @@ export const Dashboard: React.FC = () => {
 
         {/* Project Progress Completion Chart */}
         <Card className="lg:col-span-2 flex flex-col">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
             <div>
-              <h3 className="text-sm font-bold text-slate-100 uppercase tracking-wider">
+              <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wider">
                 Project Milestone Completion Velocity
               </h3>
-              <p className="text-[11px] text-slate-400">Current progress % by active project</p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">Current progress % by active project</p>
             </div>
             <Button
               variant="ghost"
               size="sm"
               onClick={() => navigate('/projects')}
-              className="text-brand-400 text-xs gap-1"
+              className="text-brand-600 dark:text-brand-400 text-xs gap-1 hover:text-brand-700"
             >
               <span>View All</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -258,7 +269,7 @@ export const Dashboard: React.FC = () => {
           <div className="h-64 mt-3">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={projectBarData} margin={{ top: 10, right: 20, left: -20, bottom: 20 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} vertical={false} />
                 <XAxis
                   dataKey="name"
                   stroke="#64748b"
@@ -269,11 +280,14 @@ export const Dashboard: React.FC = () => {
                 <YAxis stroke="#64748b" fontSize={11} domain={[0, 100]} unit="%" />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0f172a',
-                    border: '1px solid #334155',
+                    backgroundColor: tooltipBg,
+                    border: `1px solid ${tooltipBorder}`,
                     borderRadius: '8px',
                     fontSize: '12px',
+                    color: tooltipText,
+                    boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
                   }}
+                  itemStyle={{ color: tooltipText }}
                   formatter={(val: number) => [`${val}%`, 'Completion Progress']}
                 />
                 <Bar dataKey="progress" fill="#6366f1" radius={[6, 6, 0, 0]} maxBarSize={48} />
@@ -286,12 +300,12 @@ export const Dashboard: React.FC = () => {
       {/* Active Projects Grid */}
       <div className="mb-6">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-slate-200">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
             Active Project Portfolio ({recentProjects.length})
           </h3>
           <button
             onClick={() => navigate('/projects')}
-            className="text-xs text-brand-400 hover:text-brand-300 font-semibold flex items-center gap-1"
+            className="text-xs text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 font-semibold flex items-center gap-1"
           >
             <span>Manage Projects</span>
             <ArrowRight className="w-3.5 h-3.5" />

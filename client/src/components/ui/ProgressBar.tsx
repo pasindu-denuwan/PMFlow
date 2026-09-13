@@ -42,16 +42,16 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
 
   return (
     <div className={clsx('w-full', className)}>
-      <div className={clsx('w-full bg-slate-800 rounded-full overflow-hidden', heights[size])}>
+      <div className={clsx('w-full bg-slate-200/80 dark:bg-slate-800 rounded-full overflow-hidden', heights[size])}>
         <div
           className={clsx('h-full transition-all duration-500 ease-out rounded-full', getDynamicColor())}
           style={{ width: `${clampedValue}%` }}
         />
       </div>
       {showLabel && (
-        <div className="flex justify-between items-center mt-1 text-xs text-slate-400">
+        <div className="flex justify-between items-center mt-1 text-xs text-slate-500 dark:text-slate-400">
           <span>Progress</span>
-          <span className="font-semibold text-slate-200">{clampedValue}%</span>
+          <span className="font-semibold text-slate-800 dark:text-slate-200">{clampedValue}%</span>
         </div>
       )}
     </div>

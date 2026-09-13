@@ -23,10 +23,10 @@ export const Button: React.FC<ButtonProps> = ({
 
   const variants = {
     primary: 'bg-brand-600 hover:bg-brand-500 text-white shadow-sm shadow-brand-500/30 focus:ring-brand-500 border border-brand-500/30',
-    secondary: 'bg-slate-800 hover:bg-slate-700 text-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700/80 border border-slate-700/60 focus:ring-slate-500',
-    outline: 'bg-transparent border border-slate-600/70 hover:bg-slate-800/40 text-slate-200 focus:ring-slate-500',
-    danger: 'bg-rose-600/90 hover:bg-rose-500 text-white shadow-sm shadow-rose-500/30 focus:ring-rose-500 border border-rose-500/30',
-    ghost: 'bg-transparent hover:bg-slate-800/60 text-slate-300 hover:text-slate-100 focus:ring-slate-500',
+    secondary: 'bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300/80 focus:ring-slate-400 dark:bg-slate-800 dark:hover:bg-slate-700/80 dark:text-slate-100 dark:border-slate-700/60 dark:focus:ring-slate-500',
+    outline: 'bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 shadow-sm focus:ring-slate-400 dark:bg-transparent dark:border-slate-600/70 dark:hover:bg-slate-800/40 dark:text-slate-200 dark:focus:ring-slate-500',
+    danger: 'bg-rose-600 hover:bg-rose-500 text-white shadow-sm shadow-rose-500/30 focus:ring-rose-500 border border-rose-500/30',
+    ghost: 'bg-transparent hover:bg-slate-100 text-slate-600 hover:text-slate-900 focus:ring-slate-400 dark:hover:bg-slate-800/60 dark:text-slate-300 dark:hover:text-slate-100 dark:focus:ring-slate-500',
   };
 
   const sizes = {

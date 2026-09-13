@@ -22,26 +22,26 @@ const COLUMNS: ColumnConfig[] = [
   {
     id: 'TODO',
     title: 'To Do',
-    borderColor: 'border-t-slate-500',
-    badgeBg: 'bg-slate-700/60 text-slate-300',
+    borderColor: 'border-t-slate-400 dark:border-t-slate-500',
+    badgeBg: 'bg-slate-100 dark:bg-slate-700/60 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-transparent',
   },
   {
     id: 'IN_PROGRESS',
     title: 'In Progress',
     borderColor: 'border-t-sky-500',
-    badgeBg: 'bg-sky-500/20 text-sky-400',
+    badgeBg: 'bg-sky-50 dark:bg-sky-500/20 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-transparent',
   },
   {
     id: 'REVIEW',
     title: 'In Review',
     borderColor: 'border-t-amber-500',
-    badgeBg: 'bg-amber-500/20 text-amber-400',
+    badgeBg: 'bg-amber-50 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-transparent',
   },
   {
     id: 'DONE',
     title: 'Done',
     borderColor: 'border-t-emerald-500',
-    badgeBg: 'bg-emerald-500/20 text-emerald-400',
+    badgeBg: 'bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-transparent',
   },
 ];
 
@@ -79,19 +79,19 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
             placeholder="Filter tasks by title, assignee..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-slate-900/60 border border-slate-700/60 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+            className="w-full bg-slate-50 dark:bg-slate-900/60 border border-slate-300 dark:border-slate-700/60 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-900 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
           />
         </div>
 
         <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
-          <div className="flex items-center gap-1.5 text-xs text-slate-400">
+          <div className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400">
             <Filter className="w-3.5 h-3.5" />
             <span>Priority:</span>
           </div>
           <select
             value={selectedPriority}
             onChange={(e) => setSelectedPriority(e.target.value)}
-            className="bg-slate-900/60 border border-slate-700/60 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-brand-500"
+            className="bg-slate-50 dark:bg-slate-900/60 border border-slate-300 dark:border-slate-700/60 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
           >
             <option value="ALL">All Priorities</option>
             <option value="CRITICAL">Critical</option>
@@ -113,9 +113,9 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
               className={`glass-panel rounded-xl p-3 border-t-4 ${column.borderColor} flex flex-col min-h-[500px]`}
             >
               {/* Column Header */}
-              <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
+              <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-200 dark:border-slate-800">
                 <div className="flex items-center gap-2">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-200">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
                     {column.title}
                   </h3>
                   <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${column.badgeBg}`}>
@@ -126,7 +126,7 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
                 {canCreateTask && onAddTask && (
                   <button
                     onClick={() => onAddTask(column.id)}
-                    className="text-slate-400 hover:text-brand-400 p-1 rounded hover:bg-slate-800 transition-colors"
+                    className="text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                     title={`Add task to ${column.title}`}
                   >
                     <Plus className="w-4 h-4" />
@@ -137,7 +137,7 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
               {/* Column Tasks List */}
               <div className="space-y-3 flex-1 overflow-y-auto max-h-[calc(100vh-280px)] pr-0.5">
                 {columnTasks.length === 0 ? (
-                  <div className="h-28 flex flex-col items-center justify-center rounded-lg border border-dashed border-slate-800 text-slate-500 text-xs">
+                  <div className="h-28 flex flex-col items-center justify-center rounded-lg border border-dashed border-slate-300 dark:border-slate-800 text-slate-400 dark:text-slate-500 text-xs">
                     <span>No tasks in {column.title}</span>
                   </div>
                 ) : (

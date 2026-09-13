@@ -29,12 +29,12 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={title} maxWidth="sm">
       <div className="flex items-start gap-3.5 mb-6">
-        <div className="p-2.5 rounded-full bg-rose-500/10 text-rose-400 shrink-0">
+        <div className="p-2.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 dark:bg-rose-500/10 dark:text-rose-400 dark:border-rose-500/20 shrink-0">
           <AlertTriangle className="w-6 h-6" />
         </div>
-        <p className="text-sm text-slate-300 mt-1 leading-relaxed">{message}</p>
+        <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">{message}</p>
       </div>
-      <div className="flex justify-end gap-2.5 pt-3 border-t border-slate-800">
+      <div className="flex justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
         <Button variant="ghost" size="sm" onClick={onClose} disabled={isLoading}>
           {cancelText}
         </Button>

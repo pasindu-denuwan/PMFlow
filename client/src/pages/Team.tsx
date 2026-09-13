@@ -40,34 +40,34 @@ export const Team: React.FC = () => {
       {/* Overview Stat Row */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
         <Card className="flex items-center gap-4">
-          <div className="p-3 rounded-xl bg-brand-500/10 text-brand-400">
+          <div className="p-3 rounded-xl bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-100 dark:border-transparent">
             <Users className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-xs uppercase font-bold text-slate-400">Total Team Members</p>
-            <p className="text-2xl font-bold text-slate-100">{workload.length}</p>
+            <p className="text-xs uppercase font-bold text-slate-500 dark:text-slate-400">Total Team Members</p>
+            <p className="text-2xl font-bold text-slate-900 dark:text-slate-100">{workload.length}</p>
           </div>
         </Card>
 
         <Card className="flex items-center gap-4">
-          <div className="p-3 rounded-xl bg-sky-500/10 text-sky-400">
+          <div className="p-3 rounded-xl bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-100 dark:border-transparent">
             <CheckSquare className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-xs uppercase font-bold text-slate-400">Active Work Items Assigned</p>
-            <p className="text-2xl font-bold text-slate-100">
+            <p className="text-xs uppercase font-bold text-slate-500 dark:text-slate-400">Active Work Items Assigned</p>
+            <p className="text-2xl font-bold text-slate-900 dark:text-slate-100">
               {workload.reduce((sum: number, u: any) => sum + (u.taskMetrics?.active || 0), 0)}
             </p>
           </div>
         </Card>
 
         <Card className="flex items-center gap-4">
-          <div className="p-3 rounded-xl bg-amber-500/10 text-amber-400">
+          <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-100 dark:border-transparent">
             <FolderKanban className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-xs uppercase font-bold text-slate-400">Avg Allocation</p>
-            <p className="text-2xl font-bold text-slate-100">
+            <p className="text-xs uppercase font-bold text-slate-500 dark:text-slate-400">Avg Allocation</p>
+            <p className="text-2xl font-bold text-slate-900 dark:text-slate-100">
               {Math.round(
                 workload.reduce((sum: number, u: any) => sum + (u.capacityScore || 0), 0) /
                   (workload.length || 1)
@@ -105,43 +105,43 @@ export const Team: React.FC = () => {
                         className="w-12 h-12 rounded-2xl object-cover ring-2 ring-brand-500/30 shadow-sm"
                       />
                       <div>
-                        <h3 className="font-bold text-base text-slate-100">{member.name}</h3>
-                        <p className="text-xs text-slate-400">{member.email}</p>
+                        <h3 className="font-bold text-base text-slate-900 dark:text-slate-100">{member.name}</h3>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">{member.email}</p>
                       </div>
                     </div>
 
-                    <div className="p-1.5 rounded-lg bg-slate-800 border border-slate-700">
+                    <div className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
                       {getRoleIcon(member.role)}
                     </div>
                   </div>
 
                   {/* Role Pill */}
                   <div className="mb-4">
-                    <span className="text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-brand-300 border border-slate-700">
+                    <span className="text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-brand-700 dark:text-brand-300 border border-slate-200 dark:border-slate-700">
                       {member.role.replace('_', ' ')}
                     </span>
                   </div>
 
                   {/* Task Counts Summary */}
-                  <div className="grid grid-cols-3 gap-2 py-3 border-y border-slate-800/80 text-center text-xs">
+                  <div className="grid grid-cols-3 gap-2 py-3 border-y border-slate-200 dark:border-slate-800/80 text-center text-xs">
                     <div>
-                      <p className="font-bold text-sky-400">{member.taskMetrics.active}</p>
-                      <p className="text-[10px] text-slate-400">In Flight</p>
+                      <p className="font-bold text-sky-600 dark:text-sky-400">{member.taskMetrics.active}</p>
+                      <p className="text-[10px] text-slate-500 dark:text-slate-400">In Flight</p>
                     </div>
                     <div>
-                      <p className="font-bold text-emerald-400">{member.taskMetrics.completed}</p>
-                      <p className="text-[10px] text-slate-400">Completed</p>
+                      <p className="font-bold text-emerald-600 dark:text-emerald-400">{member.taskMetrics.completed}</p>
+                      <p className="text-[10px] text-slate-500 dark:text-slate-400">Completed</p>
                     </div>
                     <div>
                       <p
                         className={clsx(
                           'font-bold',
-                          member.taskMetrics.overdue > 0 ? 'text-rose-400' : 'text-slate-400'
+                          member.taskMetrics.overdue > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-500 dark:text-slate-400'
                         )}
                       >
                         {member.taskMetrics.overdue}
                       </p>
-                      <p className="text-[10px] text-slate-400">Overdue</p>
+                      <p className="text-[10px] text-slate-500 dark:text-slate-400">Overdue</p>
                     </div>
                   </div>
                 </div>
@@ -149,15 +149,15 @@ export const Team: React.FC = () => {
                 {/* Capacity Meter */}
                 <div className="mt-4 pt-2">
                   <div className="flex justify-between items-center text-xs mb-1.5">
-                    <span className="text-slate-400">Workload Capacity</span>
+                    <span className="text-slate-500 dark:text-slate-400">Workload Capacity</span>
                     <span
                       className={clsx(
                         'font-bold',
                         capColor === 'danger'
-                          ? 'text-rose-400'
+                          ? 'text-rose-600 dark:text-rose-400'
                           : capColor === 'warning'
-                          ? 'text-amber-400'
-                          : 'text-emerald-400'
+                          ? 'text-amber-600 dark:text-amber-400'
+                          : 'text-emerald-600 dark:text-emerald-400'
                       )}
                     >
                       {member.capacityScore}% {member.capacityScore >= 80 ? '(Heavy)' : member.capacityScore >= 50 ? '(Balanced)' : '(Available)'}

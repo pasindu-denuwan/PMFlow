@@ -70,28 +70,28 @@ export const Calendar: React.FC = () => {
       }
     >
       {/* Current Month Header */}
-      <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
-        <h2 className="text-xl font-bold text-slate-100 flex items-center gap-2">
-          <CalendarIcon className="w-5 h-5 text-brand-400" />
+      <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-200 dark:border-slate-800">
+        <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+          <CalendarIcon className="w-5 h-5 text-brand-600 dark:text-brand-400" />
           {format(currentDate, 'MMMM yyyy')}
         </h2>
-        <div className="flex items-center gap-4 text-xs text-slate-400">
+        <div className="flex items-center gap-4 text-xs text-slate-600 dark:text-slate-400">
           <span className="flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-400" /> Milestone
+            <span className="w-2.5 h-2.5 rounded-full bg-amber-500" /> Milestone
           </span>
           <span className="flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-sky-400" /> Task Deadline
+            <span className="w-2.5 h-2.5 rounded-full bg-sky-500" /> Task Deadline
           </span>
           <span className="flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-brand-400" /> Project Target
+            <span className="w-2.5 h-2.5 rounded-full bg-brand-500" /> Project Target
           </span>
         </div>
       </div>
 
       {/* Calendar Grid */}
-      <div className="glass-panel rounded-2xl overflow-hidden border border-slate-800 shadow-xl">
+      <div className="glass-panel rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm">
         {/* Days of Week Header */}
-        <div className="grid grid-cols-7 border-b border-slate-800 bg-slate-950/70 text-center py-2.5 text-xs font-bold text-slate-400 uppercase tracking-wider">
+        <div className="grid grid-cols-7 border-b border-slate-200 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-950/70 text-center py-2.5 text-xs font-bold text-slate-700 dark:text-slate-400 uppercase tracking-wider">
           <div>Sun</div>
           <div>Mon</div>
           <div>Tue</div>
@@ -102,7 +102,7 @@ export const Calendar: React.FC = () => {
         </div>
 
         {/* Days Grid */}
-        <div className="grid grid-cols-7 divide-x divide-y divide-slate-800/60 min-h-[600px]">
+        <div className="grid grid-cols-7 divide-x divide-y divide-slate-200 dark:divide-slate-800/60 min-h-[600px]">
           {days.map((day, idx) => {
             const isCurrentMonth = isSameMonth(day, monthStart);
             const isToday = isSameDay(day, new Date());
@@ -122,7 +122,9 @@ export const Calendar: React.FC = () => {
               <div
                 key={idx}
                 className={`p-2 min-h-[100px] flex flex-col justify-between transition-colors ${
-                  isCurrentMonth ? 'bg-slate-900/40 hover:bg-slate-800/30' : 'bg-slate-950/40 text-slate-600'
+                  isCurrentMonth
+                    ? 'bg-white hover:bg-slate-50/80 dark:bg-slate-900/40 dark:hover:bg-slate-800/30'
+                    : 'bg-slate-50/60 text-slate-400 dark:bg-slate-955/40 dark:text-slate-600'
                 }`}
               >
                 {/* Date Number */}
@@ -130,10 +132,10 @@ export const Calendar: React.FC = () => {
                   <span
                     className={`text-xs font-bold w-6 h-6 flex items-center justify-center rounded-full ${
                       isToday
-                        ? 'bg-brand-600 text-white shadow-glow'
+                        ? 'bg-brand-600 text-white shadow-sm'
                         : isCurrentMonth
-                        ? 'text-slate-300'
-                        : 'text-slate-600'
+                        ? 'text-slate-800 dark:text-slate-300'
+                        : 'text-slate-400 dark:text-slate-600'
                     }`}
                   >
                     {format(day, 'd')}
@@ -145,7 +147,7 @@ export const Calendar: React.FC = () => {
                   {dayMilestones.map((m) => (
                     <div
                       key={m.id}
-                      className="p-1 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px] font-semibold flex items-center gap-1 truncate"
+                      className="p-1 rounded bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 text-amber-800 dark:text-amber-300 text-[10px] font-semibold flex items-center gap-1 truncate shadow-xs"
                       title={`Milestone: ${m.title} (${m.project?.name})`}
                     >
                       <Flag className="w-2.5 h-2.5 shrink-0" />
@@ -156,7 +158,7 @@ export const Calendar: React.FC = () => {
                   {dayTasks.map((t) => (
                     <div
                       key={t.id}
-                      className="p-1 rounded bg-sky-500/15 border border-sky-500/30 text-sky-300 text-[10px] font-semibold flex items-center gap-1 truncate"
+                      className="p-1 rounded bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-500/30 text-sky-800 dark:text-sky-300 text-[10px] font-semibold flex items-center gap-1 truncate shadow-xs"
                       title={`Task: ${t.title} (${t.project?.name})`}
                     >
                       <CheckSquare className="w-2.5 h-2.5 shrink-0" />
@@ -167,7 +169,7 @@ export const Calendar: React.FC = () => {
                   {dayProjects.map((p) => (
                     <div
                       key={p.id}
-                      className="p-1 rounded bg-brand-500/15 border border-brand-500/30 text-brand-300 text-[10px] font-semibold flex items-center gap-1 truncate"
+                      className="p-1 rounded bg-brand-50 dark:bg-brand-500/15 border border-brand-200 dark:border-brand-500/30 text-brand-800 dark:text-brand-300 text-[10px] font-semibold flex items-center gap-1 truncate shadow-xs"
                       title={`Project Target: ${p.name}`}
                     >
                       <Folder className="w-2.5 h-2.5 shrink-0" />

@@ -30,10 +30,10 @@ import {
 export const Reports: React.FC = () => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const tooltipBg = isDark ? '#0f172a' : '#ffffff';
-  const tooltipBorder = isDark ? '#334155' : '#e2e8f0';
+  const tooltipBg = isDark ? '#090c15' : '#ffffff';
+  const tooltipBorder = isDark ? '#232a3b' : '#e2e8f0';
   const tooltipText = isDark ? '#f8fafc' : '#0f172a';
-  const gridStroke = isDark ? '#1e293b' : '#e2e8f0';
+  const gridStroke = isDark ? '#131722' : '#e2e8f0';
   const axisStroke = isDark ? '#64748b' : '#94a3b8';
 
   const [selectedProjectId, setSelectedProjectId] = useState<string>('ALL');

@@ -45,10 +45,10 @@ export const Dashboard: React.FC = () => {
   const queryClient = useQueryClient();
 
   const isDark = theme === 'dark';
-  const tooltipBg = isDark ? '#0f172a' : '#ffffff';
-  const tooltipBorder = isDark ? '#334155' : '#e2e8f0';
+  const tooltipBg = isDark ? '#090c15' : '#ffffff';
+  const tooltipBorder = isDark ? '#232a3b' : '#e2e8f0';
   const tooltipText = isDark ? '#f8fafc' : '#0f172a';
-  const gridStroke = isDark ? '#1e293b' : '#f1f5f9';
+  const gridStroke = isDark ? '#131722' : '#f1f5f9';
 
   const [isProjectModalOpen, setIsProjectModalOpen] = useState(false);
   const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);

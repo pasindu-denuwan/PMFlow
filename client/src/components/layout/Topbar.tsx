@@ -67,7 +67,7 @@ export const Topbar: React.FC<TopbarProps> = ({ onMenuClick, isCollapsed }) => {
         <div className="relative" ref={personaRef}>
           <button
             onClick={() => setIsPersonaMenuOpen(!isPersonaMenuOpen)}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-50 hover:bg-brand-100/80 border border-brand-200 text-brand-800 dark:bg-gradient-to-r dark:from-brand-900/60 dark:to-indigo-950/80 dark:hover:from-brand-800/80 dark:hover:to-indigo-900/90 dark:border-brand-500/40 dark:text-brand-300 transition-all shadow-sm"
+            className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-50 hover:bg-brand-100/80 border border-brand-200 text-brand-800 dark:bg-gradient-to-r dark:from-brand-950 dark:to-slate-900 dark:border-brand-500/35 dark:text-brand-300 dark:hover:border-brand-500/60 transition-all shadow-sm"
             title="Switch demo persona for portfolio evaluation"
           >
             <Sparkles className="w-3.5 h-3.5 text-brand-600 dark:text-brand-400" />

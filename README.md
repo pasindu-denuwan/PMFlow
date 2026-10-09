@@ -1,4 +1,4 @@
-# PMFlow — Technical Project Management (TPM) & Portfolio Dashboard
+# PMFlow - Technical Project Management (TPM) & Portfolio Dashboard
 
 A modern, role-based project management platform designed to demonstrate both **full-stack engineering architecture** (React 18, TypeScript, Vite, Node.js, Express, Prisma, PostgreSQL/SQLite) and **practical Technical Project Management (TPM) competency** (Kanban delivery, 3×3 risk scoring, milestone gateway verification, and workload balance tracking).
 

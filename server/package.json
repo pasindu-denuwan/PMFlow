@@ -1,4 +1,5 @@
 {
+  
   "name": "pmflow-server",
   "version": "1.0.0",
   "private": true,
@@ -11,6 +12,7 @@
     "prisma:migrate": "prisma migrate dev",
     "seed": "ts-node-dev prisma/seed.ts",
     "test": "vitest run"
+    
   },
   "dependencies": {
     "@prisma/client": "^5.19.1",
